@@ -1,0 +1,30 @@
+#include <ctype.h>
+#include <string.h>
+#include <stdbool.h>
+
+bool isPalindrome(char* s)
+{
+    int left = 0;
+    int right = strlen(s) - 1;
+
+    while (left < right)
+    {
+        while (left < right && !isalnum(s[left]))
+            left++;
+
+        while (left < right && !isalnum(s[right]))
+            right--;
+
+        if (tolower(s[left]) != tolower(s[right]))
+            return false;
+
+        left++;
+        right--;
+    }
+
+    return true;
+}
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
